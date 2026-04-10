@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown Renderer</title>
+  <link rel="stylesheet" href="/src/renderer/app.css">
+</head>
+<body>
+  <!-- Toolbar -->
+  <div id="toolbar">
+    <div class="toolbar-left">
+      <button id="btn-new" class="toolbar-btn" title="新建 (Ctrl+N)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M9.5 1.1l3.4 3.5.1.4v10c0 .6-.4 1-1 1H4c-.6 0-1-.4-1-1V2c0-.6.4-1 1-1h5.1l.4.1zM9 2H4v13h8V5.5L9 2z"/></svg>
+      </button>
+      <button id="btn-open" class="toolbar-btn" title="打开 (Ctrl+O)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 14h12l1.5-6H13V5.5c0-.3-.2-.5-.5-.5H7L5.5 3.5h-4c-.3 0-.5.2-.5.5v9.5l.5.5zm1-9h3L7 6.5h5.5v1.5H2.5V5z"/></svg>
+      </button>
+      <button id="btn-save" class="toolbar-btn" title="保存 (Ctrl+S)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M13.35 1.35l1.29 1.3c.2.2.36.5.36.85v11c0 .28-.22.5-.5.5h-13c-.28 0-.5-.22-.5-.5v-13c0-.28.22-.5.5-.5h11c.35 0 .65.16.85.35zM12 2H4v3h8V2zm1 12V6H3v8h10zM8 8a2 2 0 110 4 2 2 0 010-4z"/></svg>
+      </button>
+      <div class="toolbar-separator"></div>
+      <button id="btn-mode-split" class="toolbar-btn active" title="分栏模式">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M0 2h16v12H0V2zm1 1v10h6.5V3H1zm7.5 0v10H15V3H8.5z"/></svg>
+      </button>
+      <button id="btn-mode-wysiwyg" class="toolbar-btn" title="所见即所得">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1.5v13a.5.5 0 00.5.5h11a.5.5 0 00.5-.5v-13a.5.5 0 00-.5-.5h-11a.5.5 0 00-.5.5zM3 2h10v12H3V2zm1.5 2h4v1.5h-4V4zm6 0h1v1.5h-1V4zM4.5 6.5h7v1h-7v-1zm0 2h5v1h-5v-1zm0 2h7v1h-7v-1zm0 2h3v1h-3v-1z"/></svg>
+      </button>
+    </div>
+    <div class="toolbar-center">
+      <span id="file-name" class="file-name">未命名</span>
+    </div>
+    <div class="toolbar-right">
+      <select id="select-theme" class="toolbar-select" title="Markdown 主题"></select>
+      <select id="select-code-theme" class="toolbar-select" title="代码高亮主题"></select>
+      <div class="toolbar-separator"></div>
+      <button id="btn-theme-editor" class="toolbar-btn" title="自定义主题">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M13.5 1a1.5 1.5 0 01.5 2.91l-.5.59-2-2 .5-.59A1.5 1.5 0 0113.5 1zM3.56 11.44l.94-3.5 4-4 2 2-4 4-3.5.94zM1 14l2-1-1-1-1 2z"/></svg>
+      </button>
+      <button id="btn-settings" class="toolbar-btn" title="设置">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 10a2 2 0 100-4 2 2 0 000 4zm6.3-2.4l-1.2-.7-.3-1.2.8-1.1-1-1.7-1.3.2-1-.8-.3-1.3H7.9l-.3 1.3-1 .8-1.3-.2-1 1.7.8 1.1-.3 1.2-1.2.7v2l1.2.7.3 1.2-.8 1.1 1 1.7 1.3-.2 1 .8.3 1.3h2l.3-1.3 1-.8 1.3.2 1-1.7-.8-1.1.3-1.2 1.2-.7v-2zM8 11a3 3 0 110-6 3 3 0 010 6z"/></svg>
+      </button>
+      <button id="btn-export" class="toolbar-btn" title="导出">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11 7H8.5V1h-1v6H5l3 3 3-3zM2 10v4h12v-4h-1v3H3v-3H2z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Split Mode -->
+  <div id="split-mode" class="mode">
+    <div id="editor-pane"></div>
+    <div id="divider"></div>
+    <div id="preview-pane">
+      <article class="markdown-body"></article>
+    </div>
+  </div>
+
+  <!-- WYSIWYG Mode -->
+  <div id="wysiwyg-mode" class="mode hidden">
+    <div id="wysiwyg-editor"></div>
+  </div>
+
+  <!-- Theme Editor Panel (overlay) -->
+  <div id="theme-editor-panel" class="panel hidden">
+    <div class="panel-header">
+      <h3>主题编辑器</h3>
+      <button id="theme-editor-close" class="panel-close">&times;</button>
+    </div>
+    <div class="panel-body" id="theme-editor-body"></div>
+  </div>
+
+  <!-- Settings Panel (overlay) -->
+  <div id="settings-panel" class="panel hidden">
+    <div class="panel-header">
+      <h3>设置</h3>
+      <button id="settings-close" class="panel-close">&times;</button>
+    </div>
+    <div class="panel-body" id="settings-body"></div>
+  </div>
+
+  <!-- Export Menu (dropdown) -->
+  <div id="export-menu" class="dropdown hidden">
+    <button id="export-pdf" class="dropdown-item">导出为 PDF</button>
+    <button id="export-html-btn" class="dropdown-item">导出为 HTML</button>
+  </div>
+
+  <!-- Status Bar -->
+  <div id="statusbar">
+    <span id="status-position">行 1, 列 1</span>
+    <span id="status-words">0 字</span>
+    <span id="status-mode">分栏模式</span>
+  </div>
+
+  <!-- Theme CSS links (managed dynamically) -->
+  <link id="markdown-theme-css" rel="stylesheet" href="">
+  <link id="code-theme-css" rel="stylesheet" href="">
+
+  <script type="module" src="/src/renderer/app.js"></script>
+</body>
+</html>

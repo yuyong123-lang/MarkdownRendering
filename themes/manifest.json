@@ -1,0 +1,109 @@
+{
+  "themes": [
+    {
+      "id": "github-light",
+      "name": "GitHub Light",
+      "type": "light",
+      "css": {
+        "markdown": "markdown/github-light.css",
+        "code": "code/github.css"
+      },
+      "vars": {
+        "--md-bg": "#ffffff",
+        "--md-text": "#1f2328",
+        "--md-heading": "#1f2328",
+        "--md-code-bg": "#eff1f3",
+        "--md-code-text": "#1f2328",
+        "--md-link": "#0969da",
+        "--md-blockquote-border": "#d0d7de",
+        "--md-blockquote-text": "#656d76",
+        "--md-table-border": "#d0d7de",
+        "--md-table-stripe": "#f6f8fa"
+      }
+    },
+    {
+      "id": "github-dark",
+      "name": "GitHub Dark",
+      "type": "dark",
+      "css": {
+        "markdown": "markdown/github-dark.css",
+        "code": "code/github-dark.css"
+      },
+      "vars": {
+        "--md-bg": "#0d1117",
+        "--md-text": "#e6edf3",
+        "--md-heading": "#e6edf3",
+        "--md-code-bg": "#161b22",
+        "--md-code-text": "#e6edf3",
+        "--md-link": "#58a6ff",
+        "--md-blockquote-border": "#30363d",
+        "--md-blockquote-text": "#8b949e",
+        "--md-table-border": "#30363d",
+        "--md-table-stripe": "#161b22"
+      }
+    },
+    {
+      "id": "solarized-light",
+      "name": "Solarized Light",
+      "type": "light",
+      "css": {
+        "markdown": "markdown/solarized-light.css",
+        "code": "code/github.css"
+      },
+      "vars": {
+        "--md-bg": "#fdf6e3",
+        "--md-text": "#657b83",
+        "--md-heading": "#073642",
+        "--md-code-bg": "#eee8d5",
+        "--md-code-text": "#586e75",
+        "--md-link": "#268bd2",
+        "--md-blockquote-border": "#93a1a1",
+        "--md-blockquote-text": "#586e75",
+        "--md-table-border": "#93a1a1",
+        "--md-table-stripe": "#eee8d5"
+      }
+    },
+    {
+      "id": "solarized-dark",
+      "name": "Solarized Dark",
+      "type": "dark",
+      "css": {
+        "markdown": "markdown/solarized-dark.css",
+        "code": "code/atom-one-dark.css"
+      },
+      "vars": {
+        "--md-bg": "#002b36",
+        "--md-text": "#839496",
+        "--md-heading": "#93a1a1",
+        "--md-code-bg": "#073642",
+        "--md-code-text": "#93a1a1",
+        "--md-link": "#268bd2",
+        "--md-blockquote-border": "#586e75",
+        "--md-blockquote-text": "#586e75",
+        "--md-table-border": "#586e75",
+        "--md-table-stripe": "#073642"
+      }
+    },
+    {
+      "id": "newsprint",
+      "name": "Newsprint",
+      "type": "light",
+      "css": {
+        "markdown": "markdown/newsprint.css",
+        "code": "code/github.css"
+      },
+      "vars": {
+        "--md-bg": "#f5f0e8",
+        "--md-text": "#3b3b3b",
+        "--md-heading": "#1a1a1a",
+        "--md-code-bg": "#ede8dc",
+        "--md-code-text": "#3b3b3b",
+        "--md-link": "#4a90d9",
+        "--md-blockquote-border": "#c4b999",
+        "--md-blockquote-text": "#6b6b6b",
+        "--md-table-border": "#c4b999",
+        "--md-table-stripe": "#ede8dc"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+/* Atom One Dark Code Theme */
+.hljs {
+  background: #282c34;
+  color: #abb2bf;
+}
+
+.hljs-comment, .hljs-quote { color: #5c6370; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag { color: #c678dd; }
+.hljs-number { color: #d19a66; }
+.hljs-string, .hljs-doctag, .hljs-template-variable { color: #98c379; }
+.hljs-title, .hljs-section, .hljs-selector-id { color: #e06c75; }
+.hljs-type, .hljs-class .hljs-title { color: #e5c07b; }
+.hljs-tag, .hljs-name, .hljs-attribute { color: #e06c75; }
+.hljs-regexp, .hljs-link { color: #98c379; }
+.hljs-symbol, .hljs-bullet { color: #56b6c2; }
+.hljs-built_in, .hljs-literal { color: #56b6c2; }
+.hljs-meta { color: #61afef; }
+.hljs-deletion { color: #e06c75; }
+.hljs-addition { color: #98c379; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: bold; }
+.hljs-variable, .hljs-attr { color: #e06c75; }

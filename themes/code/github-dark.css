@@ -1,0 +1,18 @@
+/* GitHub Dark Code Theme */
+.hljs {
+  background: #161b22;
+  color: #e6edf3;
+}
+
+.hljs-comment, .hljs-quote { color: #8b949e; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-type { color: #ff7b72; }
+.hljs-number, .hljs-string, .hljs-meta .hljs-meta-string, .hljs-literal, .hljs-doctag, .hljs-regexp { color: #a5d6ff; }
+.hljs-title, .hljs-section, .hljs-name, .hljs-selector-id, .hljs-selector-class { color: #d2a8ff; }
+.hljs-attribute, .hljs-attr, .hljs-variable, .hljs-template-variable, .hljs-class .hljs-title { color: #ffa657; }
+.hljs-symbol, .hljs-bullet, .hljs-subst, .hljs-meta, .hljs-meta .hljs-keyword, .hljs-selector-attr, .hljs-selector-pseudo, .hljs-link { color: #79c0ff; }
+.hljs-built_in, .hljs-deletion { color: #7ee787; }
+.hljs-addition { color: #ff7b72; }
+.hljs-params { color: #e6edf3; }
+.hljs-formula { background-color: #161b22; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: bold; }

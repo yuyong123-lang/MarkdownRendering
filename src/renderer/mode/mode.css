@@ -1,0 +1,189 @@
+/* Mode-specific styles */
+
+/* ─── WYSIWYG mode: make editor look like rendered preview ─── */
+
+/* Hide gutters */
+#wysiwyg-mode .cm-editor .cm-gutters {
+  display: none;
+}
+
+/* Remove CodeMirror chrome padding */
+#wysiwyg-mode .cm-editor {
+  padding: 0;
+}
+
+/* Content area matches preview pane typography */
+#wysiwyg-mode .cm-content {
+  padding: 0;
+  caret-color: var(--accent-color);
+  font-family: inherit;
+  line-height: 1.7;
+}
+
+/* Lines in WYSIWYG — minimal spacing, no line numbers look */
+#wysiwyg-mode .cm-line {
+  padding: 1px 0;
+}
+
+/* Active line highlight — very subtle */
+#wysiwyg-mode .cm-activeLine {
+  background: rgba(9, 105, 218, 0.03) !important;
+}
+[data-theme-type="dark"] #wysiwyg-mode .cm-activeLine {
+  background: rgba(88, 166, 255, 0.04) !important;
+}
+
+/* Cursor line (the raw markdown line being edited) — distinguish gently */
+#wysiwyg-mode .cm-activeLineGutter {
+  background: transparent;
+}
+
+/* ─── Rendered blocks in WYSIWYG ─────────────────────────────── */
+
+/* Headings rendered via WYSIWYG decorator */
+.cm-wysiwyg-rendered h1 {
+  font-size: 2em;
+  font-weight: 700;
+  margin: 0.67em 0 0.3em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border-color);
+  line-height: 1.3;
+}
+
+.cm-wysiwyg-rendered h2 {
+  font-size: 1.5em;
+  font-weight: 600;
+  margin: 0.83em 0 0.3em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border-color);
+  line-height: 1.35;
+}
+
+.cm-wysiwyg-rendered h3 {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin: 1em 0 0.3em;
+  line-height: 1.4;
+}
+
+.cm-wysiwyg-rendered h4 {
+  font-size: 1em;
+  font-weight: 600;
+  margin: 1em 0 0.3em;
+}
+
+.cm-wysiwyg-rendered h5,
+.cm-wysiwyg-rendered h6 {
+  font-size: 0.875em;
+  font-weight: 600;
+  margin: 1em 0 0.3em;
+}
+
+.cm-wysiwyg-rendered h6 {
+  color: var(--text-secondary);
+}
+
+/* Paragraphs */
+.cm-wysiwyg-rendered p {
+  margin: 0.5em 0 0.8em;
+  line-height: 1.7;
+}
+
+/* Strong & emphasis */
+.cm-wysiwyg-rendered strong {
+  font-weight: 700;
+}
+.cm-wysiwyg-rendered em {
+  font-style: italic;
+}
+
+/* Inline code */
+.cm-wysiwyg-rendered code {
+  background: rgba(127, 127, 127, 0.12);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-family: 'Fira Code', 'Consolas', monospace;
+}
+
+/* Links */
+.cm-wysiwyg-rendered a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+.cm-wysiwyg-rendered a:hover {
+  text-decoration: underline;
+}
+
+/* Blockquotes */
+.cm-wysiwyg-rendered blockquote {
+  border-left: 4px solid var(--accent-color);
+  padding: 0.5em 1em;
+  margin: 0.6em 0;
+  color: var(--text-secondary);
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 0 4px 4px 0;
+}
+[data-theme-type="dark"] .cm-wysiwyg-rendered blockquote {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Lists */
+.cm-wysiwyg-rendered ul,
+.cm-wysiwyg-rendered ol {
+  margin: 0.4em 0;
+  padding-left: 2em;
+}
+.cm-wysiwyg-rendered li {
+  margin: 0.15em 0;
+  line-height: 1.7;
+}
+
+/* Code blocks */
+.cm-wysiwyg-rendered pre {
+  background: rgba(127, 127, 127, 0.08);
+  border-radius: 6px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  margin: 0.6em 0;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+[data-theme-type="dark"] .cm-wysiwyg-rendered pre {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Horizontal rule */
+.cm-wysiwyg-rendered hr {
+  border: none;
+  height: 1px;
+  background: var(--border-color);
+  margin: 1.2em 0;
+}
+
+/* Images */
+.cm-wysiwyg-rendered img {
+  max-width: 100%;
+  border-radius: 6px;
+  margin: 0.5em 0;
+}
+
+/* Tables */
+.cm-wysiwyg-rendered table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.6em 0;
+}
+.cm-wysiwyg-rendered th,
+.cm-wysiwyg-rendered td {
+  border: 1px solid var(--border-color);
+  padding: 6px 13px;
+}
+.cm-wysiwyg-rendered th {
+  font-weight: 600;
+  background: rgba(127, 127, 127, 0.06);
+}
+.cm-wysiwyg-rendered tr:nth-child(even) {
+  background: rgba(127, 127, 127, 0.03);
+}
